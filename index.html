@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>San Marcos Med Master — UNMSM Área A</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-brand">
+        <div class="brand-mark">SM</div>
+        <div>
+          <div class="brand-title">San Marcos Med Master</div>
+          <div class="brand-sub">UNMSM • Área A: Medicina</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard de Progreso</span>
+        </button>
+        <button class="nav-item" data-view="checklist">
+          <span class="nav-icon">✅</span>
+          <span>Checklist y Resúmenes</span>
+          <span class="nav-badge" id="navBadgeTopics">0</span>
+        </button>
+        <button class="nav-item" data-view="sheets">
+          <span class="nav-icon">📚</span>
+          <span>Fichas Rápidas</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">⏱️</span>
+          <span>Simulacro y Banqueo</span>
+          <span class="nav-badge" id="navBadgeQuestions">0</span>
+        </button>
+        <button class="nav-item" data-view="errors">
+          <span class="nav-icon">🔁</span>
+          <span>Cuaderno de Errores</span>
+          <span class="nav-badge alert" id="navBadgeErrors">0</span>
+        </button>
+        <button class="nav-item" data-view="export">
+          <span class="nav-icon">📤</span>
+          <span>Exportar Anki / Obsidian</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div style="display:flex;justify-content:space-between;">
+          <span>Dominio del temario</span>
+          <strong id="sidebarPct" style="color:#fff;">0%</strong>
+        </div>
+        <div class="sidebar-mini-bar">
+          <div class="sidebar-mini-fill" id="sidebarMiniFill" style="width:0%"></div>
+        </div>
+        <div>100% offline • Guardado automático</div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+          <h1 class="page-title" id="pageTitle">Dashboard de Progreso</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="pill-info" id="topbarCountdown">Meta Medicina: ~1470+ pts</span>
+          <button class="theme-toggle" id="themeToggle" type="button">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Oscuro</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. DASHBOARD -->
+        <section class="view-panel active" id="view-dashboard">
+          <div class="rec-banner" id="recBanner">
+            <div>
+              <div class="rec-kicker">Recomendación automática del día</div>
+              <div class="rec-title" id="recTitle">Hoy te conviene repasar...</div>
+              <div class="rec-desc" id="recDesc">Calculando tu bloque prioritario según tu progreso.</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" id="recPracticeBtn" type="button">Practicar bloque</button>
+              <button class="btn" id="recTopicsBtn" type="button">Ver temas</button>
+            </div>
+          </div>
+
+          <div class="grid-stats">
+            <div class="stat-card">
+              <span class="stat-label">Temas dominados</span>
+              <div class="stat-value" id="statTopicsMastered">0 / 0</div>
+              <div class="progress-track">
+                <div class="progress-fill success" id="barTopicsMastered" style="width:0%"></div>
+              </div>
+              <span class="stat-meta" id="statTopicsMeta">0 en repaso</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-label">Preguntas resueltas</span>
+              <div class="stat-value" id="statQuestionsTotal">0</div>
+              <span class="stat-meta" id="statAccuracyText">Acierto global: 0%</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-label">Puntaje estimado (2000)</span>
+              <div class="stat-value" id="statProjectedScore">0 pts</div>
+              <span class="stat-meta">Fórmula UNMSM: +20 / −1.125 / 0</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-label">Racha de estudio</span>
+              <div class="stat-value" id="statStreak">0 días</div>
+              <span class="stat-meta" id="statStreakMeta">Resuelve o repasa hoy para sumar</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Camino a Medicina Humana (UNMSM)</h2>
+                  <p class="card-sub">Referencia competitiva Área A: ~1470+ puntos sobre 2000</p>
+                </div>
+                <span class="badge badge-high" id="scoreGapBadge">Faltan 1470 pts</span>
+              </div>
+              <div class="progress-track lg">
+                <div class="progress-fill" id="barScoreRef" style="width:0%"></div>
+                <div class="progress-marker" style="left:73.5%;" title="Referencia Medicina Humana: 1470 pts"></div>
+              </div>
+              <div class="score-bar-labels">
+                <span>0 pts</span>
+                <span>1000 pts</span>
+                <strong style="color:var(--accent);">▲ 1470 pts (Meta Medicina)</strong>
+                <span>2000 pts</span>
+              </div>
+              <div class="helper-box" id="scoreBreakdownText">
+                Aún no tienes preguntas resueltas. Inicia un simulacro o banqueo DECO para estimar tu puntaje real.
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Cuenta regresiva al examen</h2>
+                  <p class="card-sub">Configura tu fecha tentativa de admisión UNMSM</p>
+                </div>
+              </div>
+              <div class="countdown-box">
+                <div>
+                  <div class="countdown-num" id="countdownDays">—</div>
+                  <div class="card-sub" id="countdownLabel">días restantes</div>
+                </div>
+                <div style="flex:1;min-width:180px;">
+                  <label class="field-label" for="examDateInput">Fecha del examen</label>
+                  <input class="input" type="date" id="examDateInput" />
+                </div>
+              </div>
+              <div class="helper-box">
+                Tip: En Área A (Medicina), <strong>Ciencias Naturales</strong> y <strong>Habilidades</strong> concentran la mayor ventaja competitiva. Usa el modo Simulacro para entrenar a 1.8 min/pregunta.
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Rendimiento comparativo por bloque</h2>
+                <p class="card-sub">Porcentaje de acierto (banqueo) y dominio del temario para detectar puntos débiles</p>
+              </div>
+              <span class="card-sub" id="weakestBlockBadge"></span>
+            </div>
+            <div class="chart-wrap" id="blockChartContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Copia de seguridad y control de datos</h2>
+                <p class="card-sub">Todo se guarda en tu navegador (localStorage). Exporta un JSON para respaldar o pasar a otro equipo.</p>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" id="btnExportBackup" type="button">⬇ Exportar progreso (JSON)</button>
+              <button class="btn" id="btnImportBackup" type="button">⬆ Importar progreso (JSON)</button>
+              <input type="file" id="importBackupInput" accept=".json" class="hidden" />
+              <button class="btn btn-danger" id="btnResetProgress" type="button">🗑 Reiniciar progreso</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CHECKLIST DE TEMAS -->
+        <section class="view-panel" id="view-checklist">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Checklist de Temas Claves + Minirresúmenes</h2>
+                <p class="card-sub">Temas de mayor rentabilidad del prospecto UNMSM Área A con fórmulas, reglas mnemotécnicas y datos fijos.</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-sm" id="btnTopicsExportAnki" type="button">Exportar filtrados (Anki CSV)</button>
+                <button class="btn btn-sm" id="btnTopicsCopyMd" type="button">Copiar filtrados (Obsidian MD)</button>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <input class="input" type="search" id="topicSearch" placeholder="Buscar tema, fórmula o palabra clave..." />
+              <select class="select" id="topicBlockFilter">
+                <option value="">Todos los bloques</option>
+              </select>
+              <select class="select" id="topicCourseFilter">
+                <option value="">Todos los cursos</option>
+              </select>
+              <select class="select" id="topicPriorityFilter">
+                <option value="">Toda prioridad</option>
+                <option value="Muy alta">Muy alta</option>
+                <option value="Alta">Alta</option>
+                <option value="Media">Media</option>
+              </select>
+              <select class="select" id="topicStatusFilter">
+                <option value="">Todo estado</option>
+                <option value="Sin iniciar">Sin iniciar</option>
+                <option value="En repaso">En repaso</option>
+                <option value="Dominado">Dominado</option>
+              </select>
+            </div>
+
+            <div class="topics-meta-row">
+              <span id="topicsCountLabel">Mostrando 0 temas</span>
+              <button class="btn btn-sm" id="btnClearTopicFilters" type="button">Limpiar filtros</button>
+            </div>
+          </div>
+
+          <div class="topics-list" id="topicsList"></div>
+        </section>
+
+        <!-- 3. BIBLIOTECA DE FICHAS RÁPIDAS -->
+        <section class="view-panel" id="view-sheets">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Biblioteca de Fichas Rápidas (Cheat Sheets)</h2>
+                <p class="card-sub">Fórmulas esenciales, cuadros comparativos, líneas de tiempo y regiones naturales. Listas para copiar a Obsidian.</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-sm" id="btnExpandAllSheets" type="button">Expandir todas</button>
+                <button class="btn btn-sm" id="btnCollapseAllSheets" type="button">Contraer todas</button>
+              </div>
+            </div>
+            <div class="sheet-tabs" id="sheetFilterChips"></div>
+            <input class="input" type="search" id="sheetSearch" placeholder="Buscar fórmula, cuadro comparativo o periodo histórico..." />
+          </div>
+
+          <div class="sheets-grid" id="sheetsList"></div>
+        </section>
+
+        <!-- 4. MODO SIMULACRO Y BANQUEO DECO -->
+        <section class="view-panel" id="view-quiz">
+          <!-- Setup -->
+          <div id="quizSetupView">
+            <div class="card" style="margin-bottom:16px;">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Configurar Banqueo o Simulacro DECO</h2>
+                  <p class="card-sub" id="bankSummaryLabel">Banco cargado: 0 preguntas tipo DECO (5 alternativas A–E)</p>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-primary btn-sm" id="btnOpenNewQModal" type="button">+ Nueva pregunta</button>
+                  <button class="btn btn-sm" id="btnOpenImportQModal" type="button">Importar JSON / CSV</button>
+                  <button class="btn btn-sm" id="btnDownloadBankJson" type="button">Descargar banco JSON</button>
+                </div>
+              </div>
+
+              <div class="quiz-mode-toggle" id="quizModeToggle">
+                <button type="button" class="mode-option active" data-mode="estudio">
+                  <strong>📖 Modo Estudio</strong>
+                  <span>Retroalimentación inmediata paso a paso, fórmula/regla aplicada y descarte de distractores.</span>
+                </button>
+                <button type="button" class="mode-option" data-mode="simulacro">
+                  <strong>⏱️ Modo Simulacro UNMSM</strong>
+                  <span>Temporizador oficial (1.8 min/preg), permite dejar en blanco y califica al final (+20 / −1.125 / 0).</span>
+                </button>
+              </div>
+
+              <div class="quiz-setup-grid">
+                <div>
+                  <label class="field-label" for="quizBlockFilter">Bloque</label>
+                  <select class="select" id="quizBlockFilter">
+                    <option value="">Todos los bloques</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="quizCourseFilter">Curso específico</label>
+                  <select class="select" id="quizCourseFilter">
+                    <option value="">Todos los cursos</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="quizSubtopicInput">Subtema (opcional)</label>
+                  <input class="input" type="search" id="quizSubtopicInput" placeholder="Ej. Genética, Gases, MRUV..." />
+                </div>
+                <div>
+                  <label class="field-label" for="quizQtySelect">Cantidad</label>
+                  <select class="select" id="quizQtySelect">
+                    <option value="5">5 preguntas (9 min)</option>
+                    <option value="10" selected>10 preguntas (18 min)</option>
+                    <option value="20">20 preguntas (36 min)</option>
+                    <option value="30">30 preguntas (54 min)</option>
+                    <option value="100">Simulacro Oficial (100 preg / 180 min)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;">
+                  <input type="checkbox" id="quizShuffleCheck" checked />
+                  Orden aleatorio de preguntas
+                </label>
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <span class="card-sub" id="quizMatchCount">0 preguntas coinciden</span>
+                  <button class="btn btn-primary" id="btnStartQuiz" type="button">Iniciar sesión</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Distribución actual del banco</h3>
+              </div>
+              <div id="bankBreakdownGrid" class="grid-stats" style="margin-bottom:0;"></div>
+            </div>
+          </div>
+
+          <!-- Active Quiz -->
+          <div id="quizActiveView" class="hidden">
+            <div class="quiz-topbar">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="badge badge-block" id="quizModeBadge">Modo Estudio</span>
+                <strong id="quizProgressText">Pregunta 1 de 10</strong>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="timer-pill" id="quizTimer">18:00</span>
+                <button class="btn btn-sm btn-danger" id="btnFinishQuiz" type="button">Finalizar y calificar</button>
+                <button class="btn btn-sm" id="btnCancelQuiz" type="button">Salir</button>
+              </div>
+            </div>
+
+            <div class="quiz-q-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+                <div class="topic-badges">
+                  <span class="badge badge-block" id="qBlockBadge">Bloque</span>
+                  <span class="badge badge-course" id="qCourseBadge">Curso</span>
+                  <span class="badge badge-low" id="qTopicBadge">Subtema</span>
+                </div>
+                <button class="btn btn-sm" id="btnToggleDifficult" type="button">☆ Marcar como Difícil</button>
+              </div>
+
+              <div class="quiz-q-text" id="qStem"></div>
+              <div class="options-list" id="qOptions"></div>
+              <div id="qExplanationContainer"></div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap;gap:10px;">
+                <button class="btn" id="btnPrevQ" type="button">← Anterior</button>
+                <button class="btn btn-sm" id="btnClearAnswer" type="button">Dejar en blanco</button>
+                <button class="btn btn-primary" id="btnNextQ" type="button">Siguiente →</button>
+              </div>
+
+              <div class="q-nav-dots" id="qNavDots"></div>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div id="quizResultsView" class="hidden">
+            <div class="card" style="margin-bottom:16px;">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Resultados de la sesión</h2>
+                  <p class="card-sub" id="resultsSubtitle">Calificación oficial UNMSM: +20 correcta | −1.125 incorrecta | 0 en blanco</p>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-accent btn-sm" id="btnExportSessionErrorsCsv" type="button">Exportar errores (Anki CSV)</button>
+                  <button class="btn btn-primary btn-sm" id="btnNewQuizSession" type="button">Nuevo simulacro</button>
+                </div>
+              </div>
+
+              <div class="grid-stats">
+                <div class="stat-card">
+                  <span class="stat-label">Puntaje proyectado / 2000</span>
+                  <div class="stat-value" id="resScore2000">0 pts</div>
+                  <span class="stat-meta" id="resScoreRaw">Directo: 0 / 0</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Correctas</span>
+                  <div class="stat-value" style="color:var(--success);" id="resCorrect">0</div>
+                  <span class="stat-meta" id="resCorrectPts">+0 pts</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Incorrectas</span>
+                  <div class="stat-value" style="color:var(--danger);" id="resWrong">0</div>
+                  <span class="stat-meta" id="resWrongPts">−0 pts</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">En blanco</span>
+                  <div class="stat-value" id="resBlank">0</div>
+                  <span class="stat-meta" id="resTotalTime">Tiempo: 0 min</span>
+                </div>
+              </div>
+
+              <div class="sheet-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Bloque</th>
+                      <th>Correctas</th>
+                      <th>Incorrectas</th>
+                      <th>En blanco</th>
+                      <th>% Acierto</th>
+                      <th>Tiempo prom. / preg.</th>
+                    </tr>
+                  </thead>
+                  <tbody id="resBlockTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Revisión detallada</h3>
+                <div class="btn-group">
+                  <button class="btn btn-sm active" id="btnRevAll" type="button">Todas</button>
+                  <button class="btn btn-sm" id="btnRevWrong" type="button">Solo falladas / blanco</button>
+                </div>
+              </div>
+              <div id="resultsReviewList" class="topics-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CUADERNO DE ERRORES -->
+        <section class="view-panel" id="view-errors">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Cuaderno de Errores y Repetición Espaciada</h2>
+                <p class="card-sub">Toda pregunta fallada o marcada como «Difícil» se guarda aquí. Aciértala <strong>2 veces seguidas</strong> para pasarla a «Superada».</p>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-primary btn-sm" id="btnReviewPendingErrors" type="button">🔁 Repasar pendientes</button>
+                <button class="btn btn-sm" id="btnExportErrorsCsvTop" type="button">Exportar CSV (Anki)</button>
+              </div>
+            </div>
+
+            <div class="grid-stats" style="margin-bottom:12px;">
+              <div class="stat-card">
+                <span class="stat-label">Pendientes</span>
+                <div class="stat-value" style="color:var(--danger);" id="errCountPending">0</div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Superadas (2 seguidas)</span>
+                <div class="stat-value" style="color:var(--success);" id="errCountMastered">0</div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Marcadas difíciles</span>
+                <div class="stat-value" style="color:var(--accent);" id="errCountDifficult">0</div>
+              </div>
+            </div>
+
+            <div class="sheet-tabs">
+              <button class="chip active" data-errfilter="pending" type="button">Pendientes</button>
+              <button class="chip" data-errfilter="mastered" type="button">Superadas</button>
+              <button class="chip" data-errfilter="all" type="button">Todas</button>
+            </div>
+          </div>
+
+          <div id="errorsList" class="topics-list"></div>
+        </section>
+
+        <!-- 6. EXPORTACIÓN ANKI Y OBSIDIAN -->
+        <section class="view-panel" id="view-export">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Exportación a Anki (CSV UTF-8)</h2>
+                  <p class="card-sub">Formato limpio: <code>Pregunta/Frente</code>, <code>Respuesta + explicación breve</code>, <code>Etiqueta del curso</code></p>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                  <label class="field-label" for="ankiCourseFilter">Filtrar por curso (opcional)</label>
+                  <select class="select" id="ankiCourseFilter">
+                    <option value="">Todos los cursos</option>
+                  </select>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-primary" id="btnAnkiExportErrors" type="button">⬇ Errores pendientes a CSV</button>
+                  <button class="btn" id="btnAnkiExportAllErrors" type="button">⬇ Todos los errores a CSV</button>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-primary" id="btnAnkiExportTopics" type="button">⬇ Minirresúmenes del temario a CSV</button>
+                  <button class="btn" id="btnAnkiExportQuestions" type="button">⬇ Banco de preguntas a CSV</button>
+                </div>
+                <div class="helper-box">
+                  <strong>Cómo importar en Anki:</strong> Archivo → Importar → selecciona el CSV → codificación UTF-8, separador <em>coma</em>, mapea Campo 1 = Anverso, Campo 2 = Reverso, Campo 3 = Etiquetas.
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Exportación a Obsidian (Markdown)</h2>
+                  <p class="card-sub">Copia resúmenes bien formateados con encabezados, listas y tablas Markdown.</p>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                  <label class="field-label" for="mdScopeSelect">Contenido a exportar</label>
+                  <select class="select" id="mdScopeSelect">
+                    <option value="all-topics">Todos los minirresúmenes del temario</option>
+                    <option value="weak-topics">Solo temas en repaso / sin iniciar</option>
+                    <option value="all-sheets">Todas las Fichas Rápidas (Cheat Sheets)</option>
+                    <option value="pending-errors">Cuaderno de errores pendientes</option>
+                  </select>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-primary" id="btnCopyObsidianMd" type="button">📋 Copiar Markdown</button>
+                  <button class="btn" id="btnDownloadObsidianMd" type="button">⬇ Descargar archivo .md</button>
+                </div>
+                <div>
+                  <label class="field-label" for="mdPreviewArea">Vista previa Markdown</label>
+                  <textarea class="textarea" id="mdPreviewArea" rows="10" readonly placeholder="Haz clic en «Generar / Copiar» para previsualizar el Markdown..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Nueva Pregunta -->
+  <div class="modal-backdrop" id="newQModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>+ Agregar nueva pregunta DECO</h3>
+        <button class="btn btn-sm" id="btnCloseNewQModal" type="button">✕</button>
+      </div>
+      <form id="newQForm">
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="nqBlock">Bloque</label>
+            <select class="select" id="nqBlock" required>
+              <option value="Habilidades">Habilidades</option>
+              <option value="Ciencias Naturales">Ciencias Naturales</option>
+              <option value="Matemática">Matemática</option>
+              <option value="Comunicación y Humanidades">Comunicación y Humanidades</option>
+              <option value="Ciencias Sociales">Ciencias Sociales</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="nqCourse">Curso</label>
+            <input class="input" id="nqCourse" required placeholder="Ej. Biología, Química, HV..." />
+          </div>
+          <div class="form-full">
+            <label class="field-label" for="nqTopic">Subtema</label>
+            <input class="input" id="nqTopic" required placeholder="Ej. Mitosis y meiosis" />
+          </div>
+          <div class="form-full">
+            <label class="field-label" for="nqStem">Enunciado de la pregunta</label>
+            <textarea class="textarea" id="nqStem" rows="3" required placeholder="Redacta el contexto DECO y la pregunta..."></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="nqOptA">Alternativa A</label>
+            <input class="input" id="nqOptA" required />
+          </div>
+          <div>
+            <label class="field-label" for="nqOptB">Alternativa B</label>
+            <input class="input" id="nqOptB" required />
+          </div>
+          <div>
+            <label class="field-label" for="nqOptC">Alternativa C</label>
+            <input class="input" id="nqOptC" required />
+          </div>
+          <div>
+            <label class="field-label" for="nqOptD">Alternativa D</label>
+            <input class="input" id="nqOptD" required />
+          </div>
+          <div>
+            <label class="field-label" for="nqOptE">Alternativa E</label>
+            <input class="input" id="nqOptE" required />
+          </div>
+          <div>
+            <label class="field-label" for="nqCorrect">Respuesta correcta</label>
+            <select class="select" id="nqCorrect" required>
+              <option value="0">A</option>
+              <option value="1">B</option>
+              <option value="2">C</option>
+              <option value="3">D</option>
+              <option value="4">E</option>
+            </select>
+          </div>
+          <div class="form-full">
+            <label class="field-label" for="nqRule">Regla / fórmula aplicada</label>
+            <input class="input" id="nqRule" placeholder="Ej. P·V = n·R·T" />
+          </div>
+          <div class="form-full">
+            <label class="field-label" for="nqExplanation">Resolución paso a paso</label>
+            <textarea class="textarea" id="nqExplanation" rows="2" required placeholder="Explica cómo llegar a la respuesta correcta..."></textarea>
+          </div>
+          <div class="form-full">
+            <label class="field-label" for="nqDistractors">¿Por qué se descartan los distractores?</label>
+            <textarea class="textarea" id="nqDistractors" rows="2" placeholder="Opcional: explica los errores típicos de las otras opciones..."></textarea>
+          </div>
+        </div>
+        <div class="btn-group" style="justify-content:flex-end;margin-top:16px;">
+          <button class="btn" id="btnCancelNewQ" type="button">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar pregunta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Importar Preguntas JSON / CSV -->
+  <div class="modal-backdrop" id="importQModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Importar preguntas (JSON o CSV)</h3>
+        <button class="btn btn-sm" id="btnCloseImportQModal" type="button">✕</button>
+      </div>
+      <p class="card-sub" style="margin-bottom:10px;">
+        <strong>Formato CSV esperado (con encabezado):</strong><br />
+        <code>block,course,topic,question,optA,optB,optC,optD,optE,answer,explanation,rule,distractors</code>
+        (donde <code>answer</code> puede ser A–E o 0–4).<br />
+        <strong>Formato JSON:</strong> arreglo de objetos con las mismas claves o <code>options: [A,B,C,D,E]</code>.
+      </p>
+      <input type="file" class="input" id="importQFileInput" accept=".json,.csv" />
+      <div class="helper-box" id="importQStatus">Selecciona un archivo .json o .csv para añadir preguntas a tu banco local.</div>
+      <div class="btn-group" style="justify-content:flex-end;margin-top:14px;">
+        <button class="btn" id="btnDoneImportQ" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Data scripts (all in root folder for GitHub Pages) -->
+  <script src="topics-data.js"></script>
+  <script src="sheets-data.js"></script>
+  <script src="q-habilidades.js"></script>
+  <script src="q-ciencias.js"></script>
+  <script src="q-mate.js"></script>
+  <script src="q-letras.js"></script>
+  <script src="q-sociales.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
